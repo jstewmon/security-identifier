@@ -32,7 +32,7 @@ export function main(args: string[]): void {
         );
       }
     } catch (e) {
-      console.error(`Error converting '${input}': ${e.message}`);
+      console.error(`Error converting '${input}': ${(e as Error).message}`);
       process.exit(2);
     }
   }
