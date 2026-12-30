@@ -16,6 +16,11 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository
     concurrency: release-master
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,9 +29,8 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: '^26.13.0'
       - run: npm i
-      - run: npx semantic-release
+      - run: npx --yes semantic-release@26.0.3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
