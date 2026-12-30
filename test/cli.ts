@@ -87,3 +87,31 @@ test.serial('usage exit code', (t) => {
   sinon.assert.calledWithExactly(t.context.processExit, exitCode);
   t.pass();
 });
+
+test.serial(
+  'converts mixed arguments in order and preserves uppercase hex',
+  (t) => {
+    cli.main(['s-1-5-255', '01010000 00000005 ff000000']);
+    t.deepEqual(t.context.consoleLog.args, [
+      ['0101000000000005FF000000'],
+      ['S-1-5-255'],
+    ]);
+    t.false(t.context.processExit.called);
+  },
+);
+
+for (const input of [
+  'S-1-5-1abc',
+  '010100000000000501000000Z0',
+  '010100000000000501000000F',
+  '010100000000000501000000FF',
+  '00'.repeat(69),
+  '  ',
+]) {
+  test.serial(`rejects malformed CLI input "${input}"`, (t) => {
+    cli.main([input]);
+    t.false(t.context.consoleLog.called);
+    t.true(t.context.consoleError.calledOnce);
+    t.true(t.context.processExit.calledOnceWithExactly(2));
+  });
+}

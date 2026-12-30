@@ -2,6 +2,9 @@ import { sidBufferToString, sidStringToBuffer } from './index';
 
 /* tslint:disable:no-console */
 
+// Two hex digits per byte for the header and up to 15 subauthorities.
+const maxSidHexLength = 2 * (8 + 15 * 4);
+
 export function usage(exitCode = 0): never {
   console[exitCode ? 'error' : 'log'](`Usage:
     sid <sid-string ...>
@@ -24,12 +27,18 @@ export function main(args: string[]): void {
   }
   for (const input of args) {
     try {
-      if (input.startsWith('S')) {
+      if (/^S/i.test(input)) {
         console.log(sidStringToBuffer(input).toString('hex').toUpperCase());
       } else {
-        console.log(
-          sidBufferToString(Buffer.from(input.replace(/\s/g, ''), 'hex')),
-        );
+        const hex = input.replace(/\s/g, '');
+        if (
+          hex.length > maxSidHexLength ||
+          hex.length % 2 !== 0 ||
+          !/^[0-9a-f]+$/i.test(hex)
+        ) {
+          throw new Error('Invalid SID hex string');
+        }
+        console.log(sidBufferToString(Buffer.from(hex, 'hex')));
       }
     } catch (e) {
       console.error(`Error converting '${input}': ${(e as Error).message}`);
