@@ -1,6 +1,6 @@
 # security-identifier
 
-[![Build Status](https://travis-ci.org/jstewmon/security-identifier.svg?branch=master)](https://travis-ci.org/jstewmon/security-identifier)
+[![Build Status](https://github.com/jstewmon/security-identifier/actions/workflows/ci.yaml/badge.svg?branch=master&event=push)](https://github.com/jstewmon/security-identifier/actions/workflows/ci.yaml?query=branch%3Amaster+event%3Apush)
 [![Coverage Status](https://coveralls.io/repos/github/jstewmon/security-identifier/badge.svg?branch=master)](https://coveralls.io/github/jstewmon/security-identifier?branch=master)
 
 Convert Windows [security identifiers] between binary and string representations.
